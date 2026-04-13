@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lottie Viewer</title>
+
+    <!-- Lottie CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.13.0/lottie.min.js"></script> -->
+
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            text-align: center;
+            padding: 30px;
+        }
+
+        #lottie-player {
+            width: 400px;
+            height: 400px;
+            margin: auto;
+            background: #333;
+            /* Changed from #fff to a dark grey */
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .controls {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            background: #667eea;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5568d3;
+        }
+
+        pre {
+            text-align: left;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            margin-top: 30px;
+            max-height: 400px;
+            overflow-y: auto;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎬 Lottie Animation Preview</h1>
+
+    <div id="lottie-player"></div>
+
+    <div class="controls">
+        <button onclick="animation.play()">▶ Play</button>
+        <button onclick="animation.pause()">⏸ Pause</button>
+        <button onclick="animation.stop()">⏹ Stop</button>
+        <button onclick="animation.setSpeed(0.5)">0.5x</button>
+        <button onclick="animation.setSpeed(1)">1x</button>
+        <button onclick="animation.setSpeed(2)">2x</button>
+    </div>
+
+    <pre id="json-display"></pre>
+
+    <script>
+        let animation;
+
+        // 🔥 IMPORTANT: change file name if needed
+        // Corrected code
+        const jsonFile = "Artboard 7.json";
+
+        fetch(jsonFile)
+            .then(res => res.json())
+            .then(data => {
+
+                // animation = lottie.loadAnimation({
+                //     container: document.getElementById('lottie-player'),
+                //     renderer: 'svg',
+                //     loop: true,
+                //     autoplay: true,
+                //     animationData: data
+                // });
+
+                animation = lottie.loadAnimation({
+                    container: document.getElementById('lottie-player'),
+                    renderer: 'svg',
+                    loop: true,
+                    autoplay: true,
+                    animationData: data,
+                    rendererSettings: {
+                        preserveAspectRatio: 'xMidYMid meet' /* Forces it to fit nicely */
+                    }
+                });
+
+                document.getElementById('json-display').textContent =
+                    JSON.stringify(data, null, 2);
+            })
+            .catch(err => {
+                console.error(err);
+                document.getElementById('lottie-player').innerHTML =
+                    "<h3 style='color:red'>❌ JSON file not found</h3>";
+            });
+    </script>
+
+</body>
+
+</html>
